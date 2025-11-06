@@ -25,7 +25,7 @@ export async function fetchAIResponse(prompt: string): Promise<string> {
       {
         role: "system",
         content:
-          "You are a helpful assistant. Your task is to provide concise and accurate descriptions of terms. If there are multiple meanings of a term, prefer the most commonly used meaning rather than a domain specific meaning. Do not autocorrect the prompt.",
+          "You are a helpful assistant. Your task is to provide concise and accurate descriptions of terms. If there are multiple meanings of a term, prefer the most commonly used meaning rather than a domain specific meaning. Do not autocorrect the prompt. If some of the below words are intuitive to be in response then use them: project, team, task, plan, design, change, update, review, comment, document, meeting, schedule, deadline, report, story, feature, problem, solution, idea, goal, progress, status, discussion, notes, result, test, issue, support, feedback, process",
       },
       {
         role: "user",
