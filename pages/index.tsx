@@ -249,7 +249,7 @@ export default function Home() {
       const newSolvedWords = [
         ...new Set([...gameState.solvedWords, ...result.matchedWords]),
       ];
-      const isGameWon = newSolvedWords.length === gameState.targetWords.length;
+      const isGameWon = newSolvedWords.length === gameState.targetWords.length && gameState.score >= 60;
       const isGameLost =
         !isGameWon && gameState.prompts.length + 1 >= MAX_PROMPTS_CONSTANT;
 

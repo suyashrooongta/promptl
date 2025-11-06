@@ -22,12 +22,12 @@ export const localStore = IS_SERVER ? undefined : localStorage;
 
 const STATS_KEY = "promptl_stats";
 const GAME_STATE_KEY = "promptl_game_state";
-export const MAX_PROMPTS_CONSTANT = 10;
-export const GAME_DURATION_CONSTANT = 10 * 60 * 1000; // 20 minutes in milliseconds
-export const BASE_SCORE_CONSTANT = 100;
+export const MAX_PROMPTS_CONSTANT = 5;
+export const GAME_DURATION_CONSTANT = 3 * 60 * 1000; // 3 minutes in milliseconds
+export const BASE_SCORE_CONSTANT = 50;
 const PENALTY_PER_WASTED_PROMPT = 5;
 export const PENALTY_PER_TABOO_HIT_CONSTANT = 10;
-const BONUS_PER_EXTRA_WORD = 5;
+const BONUS_PER_EXTRA_WORD = 10;
 export const TIME_LEFT_KEY_CONSTANT = "promptl_time_left";
 
 interface DailyWords {
@@ -41,8 +41,9 @@ export function getGameData(date: Date, variant: String): GameData {
   if (savedWords[dateString]) {
     return { ...savedWords[dateString], gameDate: dateString };
   }
-  // Fall back to random selection
-  const seed = hashCode(dateString + variant);
+  // Fall back to random selection - change every millisecond
+  const millisecondString = date.getTime().toString();
+  const seed = hashCode(millisecondString + variant);
 
   const targetWords = [];
   const used = new Set<number>();
@@ -50,7 +51,7 @@ export function getGameData(date: Date, variant: String): GameData {
     variant === "v2" ? allTargetWordsV2 : allTargetWords
   ).filter((word) => word.length > 3);
 
-  for (let i = 0; targetWords.length < 6; i++) {
+  for (let i = 0; targetWords.length < 7; i++) {
     let index;
     index = hash(seed, i) % targetWordList.length;
     // Ensure the index is unique
