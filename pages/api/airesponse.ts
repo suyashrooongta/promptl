@@ -34,7 +34,7 @@ export async function fetchAIResponse(prompt: string): Promise<string> {
     ];
 
     const response = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
+      model: "gpt-4.1-nano",
       messages: messages,
       temperature: 0,
       max_tokens: 300,
