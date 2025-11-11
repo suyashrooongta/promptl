@@ -47,7 +47,7 @@ export function HowToPlay({ onClose }: HowToPlayProps) {
               <ul className="space-y-2 text-gray-700">
                 <li className="flex items-start">
                   <span className="w-2 h-2 mt-2 mr-2 bg-indigo-400 rounded-full"></span>
-                  Find 6 target terms while avoiding 1 taboo term
+                  Find 5 target terms while avoiding 1 taboo term
                 </li>
                 <li className="flex items-start">
                   <span className="w-2 h-2 mt-2 mr-2 bg-indigo-400 rounded-full"></span>
@@ -63,7 +63,7 @@ export function HowToPlay({ onClose }: HowToPlayProps) {
                 </li>
                 <li className="flex items-start">
                   <span className="w-2 h-2 mt-2 mr-2 bg-indigo-400 rounded-full"></span>
-                  You have 5 prompts and 3 minutes to win
+                  You have 10 prompts and 10 minutes to win
                 </li>
               </ul>
             </div>
@@ -73,7 +73,7 @@ export function HowToPlay({ onClose }: HowToPlayProps) {
               <ul className="space-y-2 text-gray-700">
                 <li className="flex items-start">
                   <span className="w-2 h-2 mt-2 mr-2 bg-purple-400 rounded-full"></span>
-                  Start with 50 points
+                  Start with 100 points
                 </li>
                 <li className="flex items-start">
                   <span className="w-2 h-2 mt-2 mr-2 bg-purple-400 rounded-full"></span>
@@ -86,7 +86,7 @@ export function HowToPlay({ onClose }: HowToPlayProps) {
                 </li>
                 <li className="flex items-start">
                   <span className="w-2 h-2 mt-2 mr-2 bg-purple-400 rounded-full"></span>
-                  +10 points for each extra target term matched in a single
+                  +5 points for each extra target term matched in a single
                   prompt
                 </li>
               </ul>
